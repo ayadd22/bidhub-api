@@ -1,58 +1,443 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# BidHub API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+BidHub is an online auction platform developed as a Laravel graduation project. It provides a RESTful API that allows sellers to publish products and create auctions while buyers can participate in auctions, place bids and complete purchases through a digital wallet system.
 
-## About Laravel
+## Project Status
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Currently in Development — Sprint 2**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The initial project structure, database design, models and relationships have been established. Functional modules are being implemented incrementally following the Agile methodology.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Main Features
 
-## Learning Laravel
+- User registration and authentication
+- Email verification
+- Role-based access control
+- Seller identity verification
+- Product and category management
+- Multiple auction types
+- Manual and automatic bidding
+- Real-time bid concurrency handling
+- Digital wallet management
+- Auction deposit management
+- Invoice generation and payments
+- Alternative winner offers
+- Auction watchlist
+- Seller ratings and reviews
+- Notifications
+- Reporting and moderation
+- Administration and platform settings
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Technologies
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Technology | Purpose |
+|------------|---------|
+| PHP | Backend development |
+| Laravel | Backend framework |
+| MySQL 8 | Relational database |
+| Laravel Sanctum | API authentication |
+| Laravel Modules | Modular architecture |
+| Redis | Caching and queues |
+| Laravel Horizon | Queue monitoring |
+| Laravel Scheduler | Scheduled operations |
+| PHPUnit / Pest | Automated testing |
+| Postman | API testing |
+| Git & GitHub | Version control and collaboration |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Some technologies and features are planned for upcoming sprints.
 
-## Agentic Development
+## System Actors
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Role | Responsibilities |
+|------|------------------|
+| Guest | Browse, search and view public auctions |
+| Buyer | Participate in auctions, manage wallet and complete purchases |
+| Seller | Manage products and auctions after identity verification |
+| Moderator | Review verification requests, reports and violations |
+| Admin | Manage users, categories, settings and platform operations |
 
-```bash
-composer require laravel/boost --dev
+## Architecture
 
-php artisan boost:install
+BidHub follows a Modular Monolithic Architecture.
+
+The application is divided into independent business modules within a single Laravel application.
+
+This architecture was selected to:
+
+- Improve separation of concerns.
+- Simplify maintenance and testing.
+- Support parallel development among team members.
+- Reduce unnecessary dependencies between modules.
+- Maintain consistency across financial and bidding operations.
+
+### Design Patterns and Principles
+
+- Service Layer
+- Repository Pattern
+- Dependency Injection
+- Strategy Pattern
+- Event-Driven Communication
+- SOLID Principles
+
+### Request Lifecycle
+
+1. Form Requests validate incoming data.
+2. Policies verify user authorization.
+3. Controllers receive requests and delegate operations.
+4. Services handle business logic.
+5. Repositories handle database operations.
+6. API Resources format JSON responses.
+
+Modules communicate through defined Contracts, Services and Events.
+
+## Project Structure
+
+```text
+bidhub-api/
+├── Modules/
+│   ├── Auctions/
+│   ├── Bidding/
+│   ├── Catalog/
+│   ├── Moderation/
+│   ├── Notifications/
+│   ├── Payments/
+│   ├── Ratings/
+│   ├── SellerVerification/
+│   ├── Users/
+│   ├── Wallet/
+│   ├── Watchlist/
+│   └── WinnerOffer/
+├── app/
+├── bootstrap/
+├── config/
+├── database/
+├── public/
+├── resources/
+├── routes/
+├── storage/
+├── tests/
+└── README.md
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Modules
 
-## Contributing
+| Module | Responsibility |
+|--------|----------------|
+| Users | Authentication, user profiles, roles and permissions |
+| SellerVerification | Seller identity verification and approval |
+| Catalog | Products, categories, attributes and media |
+| Auctions | Auction creation, scheduling and lifecycle management |
+| Bidding | Manual bidding, proxy bidding and concurrency handling |
+| Wallet | Balances, deposits and financial transactions |
+| Payments | Invoices, payments and platform commissions |
+| WinnerOffer | Alternative winner offers and responses |
+| Watchlist | Following and managing favorite auctions |
+| Ratings | Seller ratings and reviews |
+| Moderation | Reports, violations and administrative actions |
+| Notifications | User notifications and event-based alerts |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Auction Types
 
-## Code of Conduct
+### English Auction
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+An ascending-price auction where participants place increasingly higher bids while respecting the minimum bid increment.
 
-## Security Vulnerabilities
+### Dutch Auction
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+A descending-price auction where the price decreases periodically until a buyer accepts the current price or the auction expires.
 
-## License
+### Sealed Bid Auction
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Participants submit confidential bids that remain hidden until the auction closes.
+
+### Buy Now
+
+Eligible auctions allow buyers to purchase a product immediately at a predefined price.
+
+## Auction Lifecycle
+
+The system supports the following auction states:
+
+- Draft
+- Scheduled
+- Active
+- Ended
+- Paid
+- Cancelled
+- Failed
+
+State transitions are controlled by business rules and scheduled operations.
+
+## Business Flow
+
+1. A user registers and verifies their email.
+2. A digital wallet is created for the user.
+3. Users who want to sell products submit a seller verification request.
+4. A moderator reviews the verification request.
+5. An approved seller creates a product and schedules an auction.
+6. Buyers reserve the required deposit before participating.
+7. Eligible buyers submit bids according to auction rules.
+8. The system closes the auction and determines the eligible winner.
+9. An invoice is generated for the winner.
+10. Deposits are released for unsuccessful participants.
+11. The winner completes payment within the allowed period.
+12. If the winner fails to pay, the alternative winner process is initiated.
+13. After delivery and receipt confirmation, the seller receives the payment after commission deduction.
+14. The buyer can rate the seller after completing the transaction.
+
+## Financial and Business Rules
+
+- Each user has a single digital wallet.
+- Available and reserved balances are managed separately.
+- A participation deposit is reserved once per buyer per auction.
+- Sellers cannot bid on their own auctions.
+- Minimum bid increments are enforced.
+- Concurrent bids are handled using database transactions and locking.
+- Financial transactions are recorded for auditing.
+- Monetary values use fixed-precision decimal types.
+- Auction timestamps are handled in UTC.
+- Sensitive business operations are protected through authorization policies.
+
+## Installation
+
+### Requirements
+
+- PHP compatible with composer.json
+- Composer
+- MySQL 8
+- Redis
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ayadd22/bidhub-api.git
+cd bidhub-api
+```
+
+### 2. Install Dependencies
+
+```bash
+composer install
+```
+
+### 3. Configure Environment
+
+For Linux, macOS or Git Bash:
+
+```bash
+cp .env.example .env
+```
+
+For Windows Command Prompt:
+
+```cmd
+copy .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
+```
+
+### 4. Configure Database
+
+Create a local database named `bidhub` and update the database credentials in the `.env` file.
+
+```env
+APP_NAME=BidHub
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=bidhub
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+```
+
+Never commit the `.env` file or sensitive credentials.
+
+### 5. Run Migrations
+
+```bash
+php artisan migrate
+```
+
+Run database seeders once available:
+
+```bash
+php artisan db:seed
+```
+
+### 6. Start the Development Server
+
+```bash
+php artisan serve
+```
+
+The application will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+### 7. Check Available Routes
+
+```bash
+php artisan route:list --path=api
+```
+
+## Background Services
+
+Once Redis, Horizon and scheduled operations are configured, run the following commands in separate terminals.
+
+### Queue Processing
+
+```bash
+php artisan horizon
+```
+
+### Task Scheduling
+
+```bash
+php artisan schedule:work
+```
+
+### Scheduled Tasks List
+
+```bash
+php artisan schedule:list
+```
+
+## API Information
+
+### API Base URL
+
+```text
+http://127.0.0.1:8000/api/v1
+```
+
+### Authentication
+
+Protected endpoints use Laravel Sanctum with Bearer Tokens.
+
+```http
+Authorization: Bearer {access_token}
+Accept: application/json
+Content-Type: application/json
+```
+
+### API Versioning
+
+The API follows a versioned structure to support future changes and maintain backward compatibility.
+
+## Testing
+
+Configure a separate testing database before running automated tests.
+
+```bash
+php artisan test
+```
+
+Testing will cover:
+
+- Authentication and authorization
+- Input validation
+- Seller verification
+- Product management
+- Auction lifecycle
+- Bidding business rules
+- Concurrent bidding
+- Wallet transactions
+- Deposit reservations and refunds
+- Invoice payments
+- Alternative winner offers
+- Integration between modules
+
+## Development Workflow
+
+The team follows Agile methodology with weekly sprints.
+
+### Branching Strategy
+
+The `main` branch represents the shared stable version of the project.
+
+Each developer creates a separate feature branch for their assigned task.
+
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c feature/task-name
+```
+
+### Branch Naming Convention
+
+```text
+feature/user-registration
+feature/media-service
+feature/wallet-setup
+feature/auction-setup
+fix/validation-error
+```
+
+### Commit Convention
+
+```text
+feat: add user registration
+fix: resolve wallet balance validation
+refactor: improve auction service
+test: add bidding feature tests
+docs: update API documentation
+```
+
+### Pull Request Rules
+
+- Direct pushes to main are not allowed.
+- Each task must be developed on a separate branch.
+- Developers must test their changes before submitting a Pull Request.
+- Every Pull Request must include a summary of changes.
+- Code review is required before merging.
+- Review comments must be resolved before approval.
+- Developers must synchronize their branches after merging changes.
+
+## Sprint Plan
+
+| Sprint | Scope |
+|--------|-------|
+| Sprint 1 | Requirements analysis, Use Cases, ERD, Normalization, API design, architecture and project setup |
+| Sprint 2 | Authentication, seller verification, products, categories, wallets, ascending auctions, search and manual bidding |
+| Sprint 3 | Advanced bidding, auction automation, payments, invoices, alternative winner offers and notifications |
+| Sprint 4 | Administration, reporting, security improvements, testing, documentation and final delivery |
+
+## Development Team
+
+| Team Member | Role |
+|-------------|------|
+| Nour | Team Leader |
+| Aya | Deputy Team Leader |
+| Sara | Backend Developer |
+| Asmaa | Backend Developer |
+
+## Project Documentation
+
+The project analysis and design documentation includes:
+
+- Functional Requirements
+- Non-Functional Requirements
+- Use Cases
+- Entity Relationship Diagram (ERD)
+- Database Normalization
+- Auction State Diagram
+- API Endpoints
+- Modules and Responsibilities
+- Sprint Planning
+
+## Project Information
+
+This project is developed as part of the Advanced Laravel Backend Development Graduation Project.
+
+The application is currently under active development.
