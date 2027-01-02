@@ -1,0 +1,11 @@
+{
+    "name": "WinnerOffer",
+    "alias": "winneroffer",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\WinnerOffer\\Providers\\WinnerOfferServiceProvider"
+    ],
+    "files": []
+}

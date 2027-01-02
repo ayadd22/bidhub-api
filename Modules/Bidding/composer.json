@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/bidding",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Bidding\\": "app/",
+            "Modules\\Bidding\\Database\\Factories\\": "database/factories/",
+            "Modules\\Bidding\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Bidding\\Tests\\": "tests/"
+        }
+    }
+}
