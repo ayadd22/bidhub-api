@@ -1,0 +1,14 @@
+{
+    "Wallet": true,
+    "Payments": true,
+    "Notifications": true,
+    "Auctions": true,
+    "Bidding": true,
+    "Watchlist": true,
+    "Catalog": true,
+    "WinnerOffer": true,
+    "Ratings": true,
+    "Users": true,
+    "SellerVerification": true,
+    "Moderation": true
+}

@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/winneroffer",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\WinnerOffer\\": "app/",
+            "Modules\\WinnerOffer\\Database\\Factories\\": "database/factories/",
+            "Modules\\WinnerOffer\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\WinnerOffer\\Tests\\": "tests/"
+        }
+    }
+}

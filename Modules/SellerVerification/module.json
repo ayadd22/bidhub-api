@@ -1,0 +1,11 @@
+{
+    "name": "SellerVerification",
+    "alias": "sellerverification",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SellerVerification\\Providers\\SellerVerificationServiceProvider"
+    ],
+    "files": []
+}
